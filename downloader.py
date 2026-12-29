@@ -292,7 +292,7 @@ def _download_audio_with_ytdlp_sync(url: str, output_stem: Path) -> tuple[TikTok
     has_ffmpeg = shutil.which("ffmpeg") is not None
     ydl_opts: dict = {
         "outtmpl": f"{output_stem}.%(ext)s",
-        "format": "bestaudio/best",
+        "format": "bestaudio[ext=m4a]/bestaudio/best",
         "noplaylist": True,
         "quiet": True,
         "no_warnings": True,
