@@ -273,7 +273,7 @@ async def download_tiktok_video(url: str) -> tuple[TikTokMedia, Optional[Path]]:
         raise RuntimeError("FAILED_ALL_PROVIDERS") from exc
 
 
-_extract_mp3_with_ffmpeg_sync(video_path: Path, audio_path: Path) -> None:
+def _extract_mp3_with_ffmpeg_sync(video_path: Path, audio_path: Path) -> None:
     """Extract an MP3 audio track from a downloaded video using FFmpeg."""
     if shutil.which("ffmpeg") is None:
         raise RuntimeError("ffmpeg is not installed.")
