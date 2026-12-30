@@ -245,8 +245,7 @@ async def handle_audio_callback(
 
     audio_path: Path | None = None
     try:
-        if query.message:
-            await query.message.chat.send_action(ChatAction.UPLOAD_AUDIO)
+        # Skip the upload action: this python-telegram-bot version has no UPLOAD_AUDIO constant.
         media, audio_path = await download_tiktok_audio(url)
         with open(audio_path, "rb") as audio_file:
             await query.message.reply_audio(
